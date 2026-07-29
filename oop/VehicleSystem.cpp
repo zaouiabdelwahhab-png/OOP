@@ -10,29 +10,28 @@ protected:
     double basePrice;
 
 public:
-    Vehicle(string cin, double price) // constructure to set ChassisNumber & BasePrice
+    Vehicle(string cin, double price) // Constructor
     {
         chassisNumber = cin;
         basePrice = price;
     }
 
-    ~Vehicle() // destructre to destroy Vehicle information
+    ~Vehicle() // Destructor
     {
         cout << "# Vehicle information has been destroyed !\n";
     }
 
-    void displayDetails() // member function to display Base Price
+    void displayDetails()
     {
         cout << "=> BasePrice : " << basePrice << endl;
     }
 
-    friend void printChassisReport(Vehicle Obj1); // friend function to get customer information
+    friend void printChassisReport(Vehicle Obj1);
 };
 
-void printChassisReport(Vehicle OBJ1) // here is the friend function (Note : here we must put Object so we access to private variables)
+void printChassisReport(Vehicle OBJ1)
 {
     cout << "- Chassis Number : " << OBJ1.chassisNumber << endl;
-
     cout << "- Base Price : " << OBJ1.basePrice << endl;
 }
 
@@ -60,9 +59,10 @@ public:
 
 int main()
 {
-
     Car obj1("20950300", 850000, 1000);
-    obj1.Vehicle ::displayDetails();
+    
+    obj1.Vehicle::displayDetails(); 
+    
     obj1.displayDetails();
     printChassisReport(obj1);
 
