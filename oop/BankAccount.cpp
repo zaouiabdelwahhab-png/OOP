@@ -7,36 +7,32 @@ private:
     string AccountNumber;
 
 protected:
-    double Balance; // how many money on the account
+    double Balance; // how much money in the account
 
 public:
     bankAccount(string accountNumber, double balance) // constructor to get account number and balance
     {
-
         AccountNumber = accountNumber;
         Balance = balance;
-        /* cout << "# Enter account Number : ";
-         cin >> accountNumber;
 
-         cout << "# Enter the balance : ";
-         cin >> balance; */
-
-        cout << "=> Infomation has been added, Done !\n";
+        cout << "=> Information has been added, Done !\n";
     }
+
     ~bankAccount()
     {
-        cout << "Information has been destroyed !";
+        cout << "Information has been destroyed !\n";
     }
 
     void deposit(double add)
     {
-        Balance = add + Balance;
+        Balance += add;
     }
 
-    friend void printAccountAudit(bankAccount Object1);
+    // Pass by const reference to prevent unnecessary copying
+    friend void printAccountAudit(const bankAccount& Object1); 
 };
 
-void printAccountAudit(bankAccount Object1)
+void printAccountAudit(const bankAccount& Object1)
 {
     cout << "# Account number : " << Object1.AccountNumber << endl;
     cout << "# Balance : " << Object1.Balance << endl;
@@ -45,7 +41,8 @@ void printAccountAudit(bankAccount Object1)
 class SavingsAccount : public bankAccount
 {
 private:
-    float interestRate; // for exemple %5 = 0.05
+    float interestRate; // for example 5% = 0.05
+
 public:
     SavingsAccount(string accountNumber, double balance, float inter) : bankAccount(accountNumber, balance)
     {
@@ -55,13 +52,12 @@ public:
 
     ~SavingsAccount()
     {
-        cout << "# Account informations has been destroyed !";
+        cout << "# Account information has been destroyed !\n"; 
     }
 
     void addInterest()
     {
         Balance += Balance * interestRate;
-
     }
 };
 
@@ -71,7 +67,6 @@ int main()
     obj1.deposit(50000);
     obj1.addInterest();
     printAccountAudit(obj1);
-    
 
     return 0;
 }
