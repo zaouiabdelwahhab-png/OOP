@@ -1,7 +1,7 @@
 #include <iostream>
 using namespace std;
 
-class Employee // Father Class
+class Employee // Base Class
 {
 private:
     string Id;
@@ -10,50 +10,56 @@ protected:
     double Basesalary;
 
 public:
-    Employee(string id, double base) // Constructure to get ID & BASESALARY
+    // Constructor
+    Employee(string id, double base)
     {
         Id = id;
         Basesalary = base;
 
-        cout << "- Inforamtion has been submitted !\n";
+        cout << "- Information has been submitted !\n";
     }
+
+    // Destructor
     ~Employee()
     {
-        cout << "=> Inofrmation has been destroyed !\n";
+        cout << "=> Information has been destroyed !\n";
     }
 
-    void calculateSalary() // Member Function to display BaseSalary
+    void calculateSalary() 
     {
-        cout << "- Employeer BaseSalary : " << Basesalary << endl;
+        cout << "- Employee Base Salary : " << Basesalary << endl;
     }
 
-    friend void printEmployeeCard(Employee OBJ); // friend function to desplay the updated information !
+    // Pass by const reference to avoid unnecessary copies
+    friend void printEmployeeCard(const Employee& OBJ); 
 };
 
-void printEmployeeCard(Employee OBJ)
+void printEmployeeCard(const Employee& OBJ)
 {
     cout << "# Employee ID : " << OBJ.Id << endl;
-    cout << "# Employee BaseSalary : " << OBJ.Basesalary << endl;
+    cout << "# Employee Base Salary : " << OBJ.Basesalary << endl;
 }
 
-class Manager : public Employee // Son Class
+class Manager : public Employee // Derived Class
 {
 private:
     double Bonus;
 
 public:
-    Manager(string id, double salary, double bonus) : Employee(id, salary) // constructure to add bonus !
+    // Constructor
+    Manager(string id, double salary, double bonus) : Employee(id, salary) 
     {
         Bonus = bonus;
         cout << "- Bonus has been added !\n";
     }
 
-    ~Manager() // destructure to destroy Manager informations
+    // Destructor
+    ~Manager() 
     {
-        cout << "=> Manager informations has been destroyed ! \n";
+        cout << "=> Manager information has been destroyed ! \n";
     }
 
-    void calculateSalary() // member function to calculate sum of salary & bonus !
+    void calculateSalary() 
     {
         Basesalary += Bonus;
         cout << "- Manager Total Salary: " << Basesalary << endl;
